@@ -1,0 +1,7 @@
+id,search_type,optimizer,hidden_layers,activation,scaler,lr,weight_decay,batch_size,dropout,scheduler,clipping,n_params,inner_AP_mean,inner_AP_std,mean_best_epoch,total_sec
+R1,Random_MLP,SGD,"(16,)",ReLU,MinMaxScaler,0.022833,0.001,32,0.0,True,False,1009,0.431296,0.02347,7.0,4.036
+R2,Random_MLP,SGD,"(32,)",ReLU,MinMaxScaler,0.063889,0.001,128,0.2,True,False,2017,0.432891,0.02954,24.0,25.893
+R3,Random_MLP,Adam,"(64, 32)",tanh,StandardScaler,0.000409,1e-05,32,0.2,True,True,6081,0.432775,0.028615,7.67,32.988
+R4,Random_MLP,Adam,"(64, 32)",tanh,StandardScaler,0.000486,1e-05,128,0.0,True,False,6017,0.428402,0.034784,21.67,30.497
+R5,Random_MLP,AdamW,"(16,)",ReLU,RobustScaler,0.003999,1e-05,128,0.2,True,True,1009,0.421731,0.016912,13.33,9.78
+R6,Random_MLP,AdamW,"(64,)",ReLU,MinMaxScaler,0.004015,0.0001,32,0.2,True,True,4033,0.436941,0.018054,4.0,24.452

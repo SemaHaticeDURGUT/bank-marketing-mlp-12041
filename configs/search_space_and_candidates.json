@@ -1,0 +1,287 @@
+{
+  "student_last5": 12041,
+  "base_seed": 14067,
+  "derived_seeds": {
+    "split": 14068,
+    "outer_cv": 14069,
+    "inner_cv": 14070,
+    "random_search": 14071,
+    "model_init": 14072,
+    "bootstrap": 14073,
+    "stability_seeds": [
+      14072,
+      14172,
+      14272
+    ]
+  },
+  "training_defaults": {
+    "max_epochs": 150,
+    "early_stopping_patience": 15,
+    "early_stop_val_fraction": 0.15,
+    "scheduler": {
+      "type": "ReduceLROnPlateau",
+      "mode": "min",
+      "factor": 0.5,
+      "patience": 5,
+      "min_lr": 1e-05
+    },
+    "loss": "BCEWithLogitsLoss",
+    "primary_selection_metric": "average_precision_score",
+    "classification_threshold": 0.5
+  },
+  "search_space": {
+    "optimizer": [
+      "SGD",
+      "Adam",
+      "AdamW"
+    ],
+    "hidden_layers": [
+      [
+        16
+      ],
+      [
+        32
+      ],
+      [
+        64
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        128,
+        64
+      ]
+    ],
+    "activation": [
+      "ReLU",
+      "tanh"
+    ],
+    "lr_adam_adamw": "log-uniform(1e-4, 1e-2)",
+    "lr_sgd": "log-uniform(1e-3, 1e-1)",
+    "weight_decay": [
+      0.0,
+      1e-05,
+      0.0001,
+      0.001
+    ],
+    "batch_size": [
+      32,
+      64,
+      128
+    ],
+    "scaler": [
+      "StandardScaler",
+      "MinMaxScaler",
+      "RobustScaler"
+    ],
+    "dropout": [
+      0.0,
+      0.2
+    ],
+    "clipping": [
+      false,
+      true
+    ]
+  },
+  "manual_candidates": [
+    {
+      "id": "M1",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "StandardScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Temel manuel konfigürasyon"
+    },
+    {
+      "id": "M2",
+      "optimizer": "Adam",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "StandardScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Optimizer etkisi (Adam vs AdamW)"
+    },
+    {
+      "id": "M3",
+      "optimizer": "SGD",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "StandardScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Optimizer etkisi (SGD+Momentum 0.9)"
+    },
+    {
+      "id": "M4",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "MinMaxScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Ölçekleme etkisi (MinMax vs Standard)"
+    },
+    {
+      "id": "M5",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "StandardScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Mimari etkisi ((64,32) vs (32,))"
+    },
+    {
+      "id": "M6",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "StandardScaler",
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 64,
+      "dropout": 0.0,
+      "scheduler": false,
+      "clipping": false,
+      "purpose": "LR scheduler etkisi (kapalı vs açık)"
+    }
+  ],
+  "random_candidates": [
+    {
+      "id": "R1",
+      "optimizer": "SGD",
+      "hidden_layers": [
+        16
+      ],
+      "activation": "ReLU",
+      "scaler": "MinMaxScaler",
+      "lr": 0.022833,
+      "weight_decay": 0.001,
+      "batch_size": 32,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Rastgele arama adayı (SGD)"
+    },
+    {
+      "id": "R2",
+      "optimizer": "SGD",
+      "hidden_layers": [
+        32
+      ],
+      "activation": "ReLU",
+      "scaler": "MinMaxScaler",
+      "lr": 0.063889,
+      "weight_decay": 0.001,
+      "batch_size": 128,
+      "dropout": 0.2,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Rastgele arama adayı (SGD)"
+    },
+    {
+      "id": "R3",
+      "optimizer": "Adam",
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "activation": "tanh",
+      "scaler": "StandardScaler",
+      "lr": 0.000409,
+      "weight_decay": 1e-05,
+      "batch_size": 32,
+      "dropout": 0.2,
+      "scheduler": true,
+      "clipping": true,
+      "purpose": "Rastgele arama adayı (Adam)"
+    },
+    {
+      "id": "R4",
+      "optimizer": "Adam",
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "activation": "tanh",
+      "scaler": "StandardScaler",
+      "lr": 0.000486,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "dropout": 0.0,
+      "scheduler": true,
+      "clipping": false,
+      "purpose": "Rastgele arama adayı (Adam)"
+    },
+    {
+      "id": "R5",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        16
+      ],
+      "activation": "ReLU",
+      "scaler": "RobustScaler",
+      "lr": 0.003999,
+      "weight_decay": 1e-05,
+      "batch_size": 128,
+      "dropout": 0.2,
+      "scheduler": true,
+      "clipping": true,
+      "purpose": "Rastgele arama adayı (AdamW)"
+    },
+    {
+      "id": "R6",
+      "optimizer": "AdamW",
+      "hidden_layers": [
+        64
+      ],
+      "activation": "ReLU",
+      "scaler": "MinMaxScaler",
+      "lr": 0.004015,
+      "weight_decay": 0.0001,
+      "batch_size": 32,
+      "dropout": 0.2,
+      "scheduler": true,
+      "clipping": true,
+      "purpose": "Rastgele arama adayı (AdamW)"
+    }
+  ]
+}

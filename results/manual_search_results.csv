@@ -1,0 +1,7 @@
+id,search_type,optimizer,hidden_layers,activation,scaler,lr,weight_decay,batch_size,dropout,scheduler,clipping,n_params,inner_AP_mean,inner_AP_std,mean_best_epoch,total_sec
+M1,Manual_MLP,AdamW,"(32,)",ReLU,StandardScaler,0.001,0.0001,64,0.0,True,False,2017,0.425772,0.018613,13.33,4.883
+M2,Manual_MLP,Adam,"(32,)",ReLU,StandardScaler,0.001,0.0001,64,0.0,True,False,2017,0.436396,0.018949,11.0,4.248
+M3,Manual_MLP,SGD,"(32,)",ReLU,StandardScaler,0.001,0.0001,64,0.0,True,False,2017,0.415544,0.017919,111.67,19.596
+M4,Manual_MLP,AdamW,"(32,)",ReLU,MinMaxScaler,0.001,0.0001,64,0.0,True,False,1985,0.438559,0.037507,19.33,6.545
+M5,Manual_MLP,AdamW,"(64, 32)",ReLU,StandardScaler,0.001,0.0001,64,0.0,True,False,6081,0.431679,0.030983,6.33,20.172
+M6,Manual_MLP,AdamW,"(32,)",ReLU,StandardScaler,0.001,0.0001,64,0.0,False,False,2017,0.420118,0.019157,10.33,4.394

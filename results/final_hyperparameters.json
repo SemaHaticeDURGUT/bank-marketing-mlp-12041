@@ -1,0 +1,28 @@
+{
+  "selected_config": {
+    "id": "M4",
+    "optimizer": "AdamW",
+    "hidden_layers": [
+      32
+    ],
+    "activation": "ReLU",
+    "scaler": "MinMaxScaler",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "dropout": 0.0,
+    "scheduler": true,
+    "clipping": false,
+    "purpose": "Ölçekleme etkisi (MinMax vs Standard)"
+  },
+  "selection_rule": "Highest 3-fold inner CV mean AP on full development set (3295 samples)",
+  "dev_inner_AP_mean": 0.438559,
+  "dev_inner_AP_std": 0.037507,
+  "primary_seed": 14072,
+  "stability_seeds": [
+    14072,
+    14172,
+    14272
+  ],
+  "classification_threshold": 0.5
+}

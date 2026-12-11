@@ -1,0 +1,11 @@
+Feature,Unique,Top_Category,Top_Count,Top_Pct,Unknown_Count,Unknown_Pct
+job,12,admin.,819,24.86,31,0.94
+marital,4,married,2009,60.97,9,0.27
+education,8,university.degree,1005,30.5,122,3.7
+default,3,no,2647,80.33,647,19.64
+housing,3,yes,1764,53.54,74,2.25
+loan,3,no,2687,81.55,74,2.25
+contact,2,cellular,2114,64.16,0,0.0
+month,10,may,1121,34.02,0,0.0
+day_of_week,5,mon,698,21.18,0,0.0
+poutcome,3,nonexistent,2820,85.58,0,0.0
